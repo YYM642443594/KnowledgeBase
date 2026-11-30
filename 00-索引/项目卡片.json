@@ -1,9 +1,9 @@
 {
   "meta": {
     "name": "知识库项目卡片清单",
-    "updated": "2026-11-13",
-    "description": "知识库工程知识区 8 个项目的结构化清单：每个项目按「功能 / 芯片 / 指令 / 问题」四个维度登记，条目均注明出处文档（仓库内相对路径）。供网页查看器「项目总览」视图与文档导航消费。",
-    "provenance": "由知识库整理助手基于仓库文档逐篇盘点生成（KNOWLEDGE-11 T1）；只收录能在仓库文档中找到出处的信息，未在文档中出现的内容不录入。",
+    "updated": "2026-12-01",
+    "description": "知识库工程知识区 10 个项目的结构化清单：每个项目按「功能 / 芯片 / 指令 / 问题」四个维度登记，条目均注明出处文档（仓库内相对路径）。供网页查看器「项目总览」视图与文档导航消费。",
+    "provenance": "由知识库整理助手基于仓库文档逐篇盘点生成（KNOWLEDGE-11 T1）；只收录能在仓库文档中找到出处的信息，未在文档中出现的内容不录入。2026-12-01 巡检轮（KNOWLEDGE-149）补齐 GD32F450/GD32F470 两平台卡片并挂入 11-13 后新增 4 篇报告引用。",
     "schema": {
       "id": "稳定标识（与工程目录名一致）",
       "name": "项目显示名",
@@ -160,11 +160,13 @@
       "issues": [
         { "item": "921600 波特率串口丢字节（帧 CRC 失败、整字节干净丢失、偏向帧后段）：五层排查——-O0 放大器/TX 双路径交织/分频门控溢出/满态重置索引错位/真凶 SysTick 64 位软件除法", "source": "IMU/GD32F103/921600波特率串口丢字节排查报告.md" },
         { "item": "AC5 编译器 __packed 结构成员指针与函数形参不兼容（重构后 24 个同型编译错误）→ __packed T* 形参规则、memcpy 显式 (void*) 转换、严禁 (float*) 强转", "source": "IMU/GD32F103/AC5下packed指针与函数形参不兼容修复报告.md" },
-        { "item": "量产 Loader 升级后 SN 序列号丢失、部分配置回出厂（参数页落在 Loader 擦除区）+ 配置后 2 秒内立即复位/升级配置丢失 → 参数页迁至唯一安全区 0x08003000/0x08003400、A/B 双页保护、入口 Flush 兜底", "source": "IMU/GD32F103/量产Loader升级SN丢失与参数页安全迁移报告.md" }
+        { "item": "量产 Loader 升级后 SN 序列号丢失、部分配置回出厂（参数页落在 Loader 擦除区）+ 配置后 2 秒内立即复位/升级配置丢失 → 参数页迁至唯一安全区 0x08003000/0x08003400、A/B 双页保护、入口 Flush 兜底", "source": "IMU/GD32F103/量产Loader升级SN丢失与参数页安全迁移报告.md" },
+        { "item": "零偏校准四路指令应答全部正常但角速度零偏抑制异常（三轮递进：仅 Z 生效→X/Z 生效 Y 无用）：三层域不一致——rad/s 与 °/s 单位域、温补域、坐标转换后扣偏 → 零偏闭环「三同域」铁律", "source": "IMU/GD32F103/零偏校准三轴不生效排查与修复报告.md" },
+        { "item": "降级刷回丢配置（V3.0.0.6→V3.0.0.5 仅降级方向丢 SN，升级方向正常）：新页旧读 → A/B 双页参数区兼容方案 + 双 CRC 页（Crc 冻结 104B 前缀 + ExtCrc 完整长度）+ 布局冻结编译期断言防复发，335/351/506 同步受益", "source": "IMU/GD32F103/参数页降级丢SN与双CRC降级兼容报告.md" }
       ],
-      "docs": ["IMU/GD32F103/Readme.md", "IMU/GD32F103/921600波特率串口丢字节排查报告.md", "IMU/GD32F103/AC5下packed指针与函数形参不兼容修复报告.md", "IMU/GD32F103/量产Loader升级SN丢失与参数页安全迁移报告.md", "IMU/Readme.md"],
+      "docs": ["IMU/GD32F103/Readme.md", "IMU/GD32F103/921600波特率串口丢字节排查报告.md", "IMU/GD32F103/AC5下packed指针与函数形参不兼容修复报告.md", "IMU/GD32F103/量产Loader升级SN丢失与参数页安全迁移报告.md", "IMU/GD32F103/零偏校准三轴不生效排查与修复报告.md", "IMU/GD32F103/参数页降级丢SN与双CRC降级兼容报告.md", "IMU/Readme.md"],
       "note": "本目录未单独维护指令集文档；AT/HEX/CAN 指令表与 GD32F303 平台同源（BSP_IMU.git 子仓共用），《PPS功能实现说明》适用工程标注含 IMU_103_303_333。",
-      "updated": "2026-11-13"
+      "updated": "2026-12-01"
     },
     {
       "id": "GD32F303",
@@ -194,11 +196,73 @@
         { "item": "串口丢字节（921600bps 连发 AT 随机丢 0.2%~0.95%）：SysTick 中断（最高优先级）内 64 位软件除法拖长中断逼近 1 字节时间致 ORE → 改 32 位硬件除法（数学等价），72540 字节零丢失；系 0x091 修复选型引入的回归", "source": "IMU/GD32F303/串口丢字节修复报告.md" },
         { "item": "参数页升级 SN 乱码（V3.0.0.14/15 → V3.0.0.21+ 升级链路）→ 预留区扩展机制与字段兼容规程（字段在注释与 Reserved 之间声明、同步增减字节数保证双向兼容）", "source": "IMU/GD32F303/参数页升级SN乱码与预留区扩展机制报告.md" },
         { "item": "506 推送帧时间乱走（三层排查）：真根因 DWT 时基源丢失增量基准更新致时间膨胀二次方增长；另有 64 位撕裂读分析与复位源诊断", "source": "IMU/GD32F303/506推送帧时间乱走排查与修复报告.md" },
-        { "item": "506 工程芯片迁移 GD32F303CB→CGT6：HD/XD 子系列宏互斥双定义致 1320 编译错误、启动文件迁移、Flash 特性核对与资源核算", "source": "IMU/GD32F303/506工程GD32F303CB升级CGT6迁移报告.md" }
+        { "item": "506 工程芯片迁移 GD32F303CB→CGT6：HD/XD 子系列宏互斥双定义致 1320 编译错误、启动文件迁移、Flash 特性核对与资源核算", "source": "IMU/GD32F303/506工程GD32F303CB升级CGT6迁移报告.md" },
+        { "item": "506 高频推送下 AT 指令无法解析（1kHz 推送时关推送指令插不进去，喂狗超时复位）：三层根因链——整除调度相位锁死（喂狗/解析饿死，s≡0 mod N）、RS485 半双工 DE 期间接收禁用总线独占（现象主因）、1kHz 线速前提；调度门控修复已按用户决策撤销回退，RS485 周期窗口保留提交（BSP_IMU 22f4e00），根因分析与 IMU_303_351 对照（TTL 全双工/非阻塞发送）留档备重启", "source": "IMU/GD32F303/506高频推送AT指令无法解析排查与修复报告.md" },
+        { "item": "CAN 0x117 地磁校准指令操作符错位：协议双字节格式（操作符+开关状态）被误读为单字节开关，关闭帧 01 00 被误执行为开启 → 全平台共用代码修复（BSP_IMU 413356b）、旧格式全 0 帧失效兼容提醒与 CAN 指令处理预防措施", "source": "IMU/GD32F303/CAN0x117地磁校准指令操作符错位修复报告.md" }
       ],
-      "docs": ["IMU/GD32F303/Readme.md", "IMU/GD32F303/AT与HEX及CAN指令集说明.md", "IMU/GD32F303/PPS功能实现说明.md", "IMU/GD32F303/0x091时间戳抖动修复报告.md", "IMU/GD32F303/串口丢字节修复报告.md", "IMU/GD32F303/参数页升级SN乱码与预留区扩展机制报告.md", "IMU/GD32F303/506推送帧时间乱走排查与修复报告.md", "IMU/GD32F303/506工程GD32F303CB升级CGT6迁移报告.md", "IMU/Readme.md"],
+      "docs": ["IMU/GD32F303/Readme.md", "IMU/GD32F303/AT与HEX及CAN指令集说明.md", "IMU/GD32F303/PPS功能实现说明.md", "IMU/GD32F303/0x091时间戳抖动修复报告.md", "IMU/GD32F303/串口丢字节修复报告.md", "IMU/GD32F303/参数页升级SN乱码与预留区扩展机制报告.md", "IMU/GD32F303/506推送帧时间乱走排查与修复报告.md", "IMU/GD32F303/506工程GD32F303CB升级CGT6迁移报告.md", "IMU/GD32F303/506高频推送AT指令无法解析排查与修复报告.md", "IMU/GD32F303/CAN0x117地磁校准指令操作符错位修复报告.md", "IMU/Readme.md"],
       "note": "",
-      "updated": "2026-11-13"
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "GD32F450",
+      "name": "GD32F450 平台 IMU 固件（GD32F4xxMCU @ feature/501Project）",
+      "dir": "IMU/GD32F450",
+      "summary": "GD32F450 平台 501 产品固件工程 GD32F4xxMCU（feature/501Project，与 GD32F470 同仓库异分支异芯片）：扩展版 NavFusion 算法链（506/507 同款）+ IIM-42652/BMM350 传感 + 参照量产 335 的三方标定体系（sector7 标定参数区）。",
+      "features": [
+        { "item": "三方标定体系（标定台+PC+固件）参照量产 335 实现：8 类标定指令与协议帧集、122 参数（12+12+98）sector7 存储与温控 PID、IIR 数据流与接线方案；温补 98 浮点全链路对齐核查（98 vs 24 之辨，零改动）", "source": "IMU/GD32F450/501-标定功能参照335实现报告.md" },
+        { "item": "扩展版 NavFusion 算法链（506/507 同款）：initialiseSensorInterface 必须至少调用一次，否则姿态恒零（历史 bug 修复约定）", "source": "IMU/GD32F450/Readme.md" },
+        { "item": "量程默认最大 16g / 2000dps，支持 HEX/AT/CAN/PC 四通道实时切档", "source": "IMU/GD32F450/Readme.md" },
+        { "item": "Flash 分区（GD32F450VGH6 1MB）：Loader/APP 固件区上界 0x08020000（升级框架与 507 同源）、产品信息页 A/B（扇区5/6）、标定参数区=扇区7 128KB 独立扇区（整扇区擦写约 1~2s 阻塞）", "source": "IMU/GD32F450/Readme.md" }
+      ],
+      "chips": [
+        { "item": "GD32F450VGH6——GD32F4xxMCU.git @ feature/501Project（BSP_501_PROJECT / HARDWARE_501_D00），内嵌 BSP_IMU 子仓 develop；Keil AC5 单目标构建", "source": "IMU/GD32F450/Readme.md" },
+        { "item": "六轴 IIM-42652（ICM42688 兼容，片上温度；加速度已乘 CONSTANT_GRAVITY → 内部链 m/s²，与 303/333/335/506 同域，标定流无需单位换算）+ 磁力计 BMM350（LM 椭球拟合校准，量产 303 同款）", "source": "IMU/GD32F450/Readme.md" }
+      ],
+      "commands": [
+        { "item": "标定指令 8 类走 UART/HEX 表，与量产 335 行为一致（真 335 产线不使用 CAN，CAN 代码为死代码）", "source": "IMU/GD32F450/501-标定功能参照335实现报告.md" },
+        { "item": "CAN 平台内覆盖最全（与 506 同级）：19 项接收指令表全生效（0x100~0x118 无产品宏守卫）、完整/精简数据流推送直发（DrvCAN0Send，区别于 351 队列模式）、0x119 磁/0x120 压推送（501 无气压计 0x120 恒 0）、0x117 磁校准进度、0x111 零偏 CAN 回复", "source": "IMU/GD32F450/Readme.md" }
+      ],
+      "issues": [
+        { "item": "501 时间戳恒 0 与磁校准失效 → 时基源调用守卫 + 堆扩容 16KB（主仓 ba129bc）", "source": "IMU/GD32F450/Readme.md" },
+        { "item": "扇区7 整扇区擦写约 1~2s 阻塞（128KB 独立扇区特性），标定参数写入需感知停顿", "source": "IMU/GD32F450/Readme.md" }
+      ],
+      "docs": ["IMU/GD32F450/Readme.md", "IMU/GD32F450/501-标定功能参照335实现报告.md", "IMU/Readme.md"],
+      "note": "与 GD32F470 平台同仓库（GD32F4xxMCU）异分支异芯片：501=@ feature/501Project/BSP_501_PROJECT，507=@ feature/IMUProject/BSP_507_PROJECT；分区与升级框架同源，阅读时注意区分。",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "GD32F470",
+      "name": "GD32F470 平台 IMU 固件（GD32F4xxMCU BSP_507_PROJECT + GD32F4xx_Loader）",
+      "dir": "IMU/GD32F470",
+      "summary": "GD32F470 平台 507 产品固件：APP（GD32F4xxMCU @ feature/IMUProject，BSP_507_PROJECT，接入自量产 501 同路径，初期暂无算法链）+ 配套 GD32F4xx_Loader 升级框架（串口三通道 921600），1MB Flash 非均匀扇区分区；与 GD32F450 同仓库异分支异芯片。",
+      "features": [
+        { "item": "串口 Bootloader 升级框架：USART0/1/2 三通道（921600）、非均匀扇区元数据独立扇区设计、APP_END 上界与固件总长校验、换基址三处同步", "source": "IMU/GD32F470/GD32F470串口Bootloader非均匀扇区分区设计与跳转失败修复报告.md" },
+        { "item": "0604 升级链路：升级标志三方对齐、纯字编程接口、FlashInf_S 24B 布局与 CRC8 整区重写、bin 产出配置修正、ROM<80KB 约束", "source": "IMU/GD32F470/507-APP工程接入与指令参数存储升级链路报告.md" },
+        { "item": "A/B 双页参数页（扇区5/6，升级擦除不波及）：F4 扇区布局约束与保存停顿权衡", "source": "IMU/GD32F470/507-APP工程接入与指令参数存储升级链路报告.md" },
+        { "item": "PPS 输入捕获：PA2/EXTI2 捕获层 + 50ms 消抖（507 guard 零影响）、上电从配置恢复开关/模式、主循环时间同步消费校准值（未锁定等价无退化）、模式 1/2 功能矩阵", "source": "IMU/GD32F470/507-PPS输入捕获功能接入报告.md" },
+        { "item": "DWT 实测 us 级时基：时基源注册契约（回绕安全差分/预热基准/禁重复清 CYCCNT）、跨拍撕裂原子读、调试器清 CYCCNT 下溢中毒与阈值防护", "source": "IMU/GD32F470/507-推送时间戳DWT实测us时基修复报告.md" },
+        { "item": "4kHz 高帧率推送：us 级旁路调度（AT+PUSH4K 250µs 步进）替代分时框架 1000Hz 上限；AT+PUSH4K 已实机验证（21360 帧实测 3998.33Hz 零同戳）", "source": "IMU/GD32F470/507-串口推送带宽预算与4kHz高帧率推送设计分析.md" },
+        { "item": "带宽预算方法论：921600÷10÷4000=23B/帧、占用率评判与三路线取舍矩阵（拆帧 float 20B/int16 15B/换 2M 保 40B）、int16 量化无损依据", "source": "IMU/GD32F470/507-串口推送带宽预算与4kHz高帧率推送设计分析.md" }
+      ],
+      "chips": [
+        { "item": "GD32F470ZGT6（Cortex-M4，1MB Flash / 25MHz 晶振 / 200MHz 主频）——GD32F4xxMCU.git @ feature/IMUProject（BSP_507_PROJECT / HARDWARE_507_D00，APP 链接基址 0x0800C000）", "source": "IMU/GD32F470/Readme.md" },
+        { "item": "GD32F4xx_Loader.git @ feature/upgrade（内嵌 bsp_loader 子仓库，Loader 基址 0x08000000），升级框架多平台共用", "source": "IMU/GD32F470/Readme.md" }
+      ],
+      "commands": [
+        { "item": "AT+PUSH4K：250µs 步进旁路调度开启 4kHz 推送（实机 21360 帧实测 3998.33Hz 零同戳，时间戳三层修复见原报告 §8）", "source": "IMU/GD32F470/507-串口推送带宽预算与4kHz高帧率推送设计分析.md" },
+        { "item": "0604 升级流程：进升级须 AppToLoaderFlag 置 1 常驻待升级（清 APP 存在标志反而进不了升级），升级标志/擦除上界/固件总长三方对齐", "source": "IMU/GD32F470/507-升级进不去与Flash假成功双根因修复报告.md" }
+      ],
+      "issues": [
+        { "item": "占位配置落入 1KB 页规划致擦参数毁 APP 向量表、跳转失败 → 非均匀扇区元数据独立扇区设计 + APP_END 上界与固件总长校验 + 烧录恢复纪律", "source": "IMU/GD32F470/GD32F470串口Bootloader非均匀扇区分区设计与跳转失败修复报告.md" },
+        { "item": "发送链漏分支静默丢帧（接入期教训）；首烧陷阱（0604 首烧时序）", "source": "IMU/GD32F470/507-APP工程接入与指令参数存储升级链路报告.md" },
+        { "item": "推送时间戳乱走：名义 1ms 累加 vs DWT 实测增量根因、时基源丢失增量基准更新致时间膨胀二次方增长、dwt.h 冻结符号差异陷阱", "source": "IMU/GD32F470/507-推送时间戳DWT实测us时基修复报告.md" },
+        { "item": "升级进不去与 Flash 假成功双根因：清 APP 存在标志进不了升级（loader 真实逻辑=AppToLoaderFlag 置 1 常驻待升级）+ FMC 未解锁致全部 Flash 写/擦假成功（参数存储连带无效）→ FlashInf_S 24B 布局与 CRC8 整区重写、跨仓库接口对读/假成功 API/IDE 缓冲回写教训", "source": "IMU/GD32F470/507-升级进不去与Flash假成功双根因修复报告.md" },
+        { "item": "分时框架 1000Hz 推送上限三根因 → us 级旁路调度（AT+PUSH4K）；带宽预算 23B/帧（921600÷10÷4000）", "source": "IMU/GD32F470/507-串口推送带宽预算与4kHz高帧率推送设计分析.md" }
+      ],
+      "docs": ["IMU/GD32F470/Readme.md", "IMU/GD32F470/GD32F470串口Bootloader非均匀扇区分区设计与跳转失败修复报告.md", "IMU/GD32F470/507-APP工程接入与指令参数存储升级链路报告.md", "IMU/GD32F470/507-推送时间戳DWT实测us时基修复报告.md", "IMU/GD32F470/507-PPS输入捕获功能接入报告.md", "IMU/GD32F470/507-升级进不去与Flash假成功双根因修复报告.md", "IMU/GD32F470/507-串口推送带宽预算与4kHz高帧率推送设计分析.md", "IMU/Readme.md"],
+      "note": "与 GD32F450 平台同仓库（GD32F4xxMCU）异分支异芯片：507=@ feature/IMUProject/BSP_507_PROJECT，501=@ feature/501Project/BSP_501_PROJECT；分区与升级框架同源，阅读时注意区分。PPS 报告时间同步消费沿用主循环时间同步模块。",
+      "updated": "2026-12-01"
     },
     {
       "id": "Linux-UartTestVerifDemo",
