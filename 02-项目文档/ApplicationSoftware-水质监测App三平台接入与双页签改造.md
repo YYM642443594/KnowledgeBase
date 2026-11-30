@@ -10,7 +10,7 @@ source: 原创
 
 ## 概述
 
-记录 gitee `ApplicationSoftware` 仓库（uni-app Vue2 工程 `HBuilderX/HBuildTestDemo`）从「单页 OneNET Demo」改造为「微信式双页签 App」的方案、三平台（OneNET / 阿里云 IoT / 巴法云）App 端 HTTP 接入要点与 PC 端验证结论。设备端五云接入见 [ESP8266 五云平台协议](../../ESP/ESP-8266/Cloud_Protocol.md)（本文只讲 App 侧）。
+记录 gitee `ApplicationSoftware` 仓库（uni-app Vue2 工程 `HBuilderX/HBuildTestDemo`）从「单页 OneNET Demo」改造为「微信式双页签 App」的方案、三平台（OneNET / 阿里云 IoT / 巴法云）App 端 HTTP 接入要点与 PC 端验证结论。设备端五云接入见 [ESP8266 五云平台协议](../ESP/ESP-8266/Cloud_Protocol.md)（本文只讲 App 侧）。
 
 ## 正文
 
