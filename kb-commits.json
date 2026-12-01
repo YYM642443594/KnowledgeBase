@@ -1,8 +1,13 @@
 {
  "_meta": {
-  "content_head": "02b0026d"
+  "content_head": "06db8ba7"
  },
  "commits": [
+  {
+   "sha": "06db8ba7",
+   "date": "2026-12-01 18:16",
+   "msg": "docs: 生成知识库网页 2026-12-01(SVN部署文档同步轮)——收录Linux-Scripts/SVN服务端"
+  },
   {
    "sha": "02b0026d",
    "date": "2026-12-01 18:06",
@@ -147,11 +152,6 @@
    "sha": "5e4f0b7e",
    "date": "2026-11-25 00:17",
    "msg": "docs: 生成知识库网页 2026-11-25——重放检索修复(围栏配对+内联代码保留)+images sorted("
-  },
-  {
-   "sha": "caadb495",
-   "date": "2026-11-25 00:14",
-   "msg": "整理：kb_build_viewer.py images 循环加 sorted()，重建键序稳定（KNOWLEDGE-7"
   }
  ]
 }
