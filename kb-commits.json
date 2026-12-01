@@ -1,8 +1,18 @@
 {
  "_meta": {
-  "content_head": "f76856c6"
+  "content_head": "02b0026d"
  },
  "commits": [
+  {
+   "sha": "02b0026d",
+   "date": "2026-12-01 18:06",
+   "msg": "整理：标签索引补登记 #SVN 与 #版本控制（KNOWLEDGE-156 巡检轮）"
+  },
+  {
+   "sha": "22d1ee89",
+   "date": "2026-12-01 17:44",
+   "msg": "新增：SVN 服务端部署与使用（数据盘整盘共享，3 台 Windows 接入）"
+  },
   {
    "sha": "f76856c6",
    "date": "2026-12-01 00:24",
@@ -142,16 +152,6 @@
    "sha": "caadb495",
    "date": "2026-11-25 00:14",
    "msg": "整理：kb_build_viewer.py images 循环加 sorted()，重建键序稳定（KNOWLEDGE-7"
-  },
-  {
-   "sha": "9291607f",
-   "date": "2026-11-21 18:28",
-   "msg": "docs: 生成知识库网页 2026-11-21——新版「项目总览」脚本叠加检索修复（CommonMark 围栏配对+内"
-  },
-  {
-   "sha": "aa3c013b",
-   "date": "2026-11-24 22:00",
-   "msg": "ESP32-CAM 第十四轮巡检(11-24晚): rawrst=5(ESP_RST_TASK_WDT)实锤第四种复位形"
   }
  ]
 }
