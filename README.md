@@ -4,7 +4,7 @@
 
 - 远程仓库：<https://github.com/YYM642443594/KnowledgeBase.git>
 - 工作分支：`develop`（日常维护）；`main` 为稳定快照，阶段性整理完成后同步
-- 最后更新：2026-11-13
+- 最后更新：2026-12-02
 
 ---
 
@@ -77,7 +77,7 @@ KnowledgeBase/
 │
 ├── 00-索引/                   # 知识库总索引、导航页、文档模板
 │   ├── 索引.md
-│   ├── 项目卡片.json          # 8 个工程四维度项目清单（功能/芯片/指令/问题，供查看器「项目总览」消费）
+│   ├── 项目卡片.json          # 10 个工程四维度项目清单（功能/芯片/指令/问题，供查看器「项目总览」消费）
 │   └── 模板-知识文档.md
 ├── 01-技术笔记/               # 技术学习笔记（编程语言/前端/后端/数据库/运维与部署/AI与数据）
 ├── 02-项目文档/               # 具体项目的设计、方案、总结
@@ -92,7 +92,7 @@ KnowledgeBase/
 │   ── 工程知识区（按芯片/工具平台组织，一个平台目录 = 一个工程）──
 │
 ├── ESP/                       # ESP32 / ESP-32-CAM / ESP-8266 固件工程（文档 + 板级代码）
-├── IMU/                       # GD32F103 / GD32F303 IMU 固件与排查报告、Linux 串口验证工程
+├── IMU/                       # GD32F103 / GD32F303 / GD32F450 / GD32F470 IMU 固件与排查报告、Linux 串口验证工程
 ├── STM32/                     # STM32_F10x 工程知识
 ├── QT-Tools/                  # 志翔 IMU 上位机（Qt 6 / QML）项目文档
 ├── Linux-Scripts/             # Linux 常用机环境脚本
@@ -107,6 +107,8 @@ KnowledgeBase/
 ├── kb-midnight-push.py        # 定时任务入口
 ├── kb-viewer-template.html    # 网页模板
 ├── marked.min.js              # Markdown 渲染库（内嵌进浏览页）
+├── kb-commits.json            # 近期提交记录数据（kb_build_viewer.py「更新历史」数据源）
+├── kb-protocols.json          # Protocols 同步状态（WorkRecord head 与同步时间，kb-sync*.py 增量同步依据）
 └── .gitignore                 # Git 忽略规则
 ```
 
@@ -383,6 +385,7 @@ A：与具体平台工程强相关的，放进工程知识区对应平台目录�
 
 | 日期 | 修改内容 |
 |------|----------|
+| 2026-12-02 | 目录树登记修正（KNOWLEDGE-166 巡检轮）：补列流水线数据文件 `kb-commits.json` / `kb-protocols.json`；`项目卡片.json` 清单数 8→10 与实际同步；目录树 IMU 行补列 GD32F450 / GD32F470 平台（KNOWLEDGE-149 轮新增） |
 | 2026-11-13 | 结构对齐现状：目录改为三层（规范沉淀区 / 工程知识区 / 网页与自动化）；分类说明与 FAQ Q7 增加工程区；分支策略明确 develop 工作、main 快照；新增 8.5 网页浏览章节；工作流推送目标改为 develop |
 | 2026-09-15 | `AGENTS.md` 新增「开发会话工作流」：会话开始 `git pull` 读取知识库，会话结束整理沉淀并 `git push`，形成开发闭环 |
 | 2026-09-15 | 面向 AI Agent 优化：新增 `AGENTS.md` 工作规范与 `CLAUDE.md` 入口；文档元信息改为 YAML front-matter；新增「AI Agent 接入」章节与 FAQ Q6 |
