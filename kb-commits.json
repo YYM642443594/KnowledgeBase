@@ -1,8 +1,13 @@
 {
  "_meta": {
-  "content_head": "06db8ba7"
+  "content_head": "4c510ec8"
  },
  "commits": [
+  {
+   "sha": "4c510ec8",
+   "date": "2026-12-02 18:13",
+   "msg": "整理：README 目录树补列 kb-commits.json/kb-protocols.json，项目卡片数 8→10"
+  },
   {
    "sha": "06db8ba7",
    "date": "2026-12-01 18:16",
@@ -147,11 +152,6 @@
    "sha": "5594fd21",
    "date": "2026-11-25 00:20",
    "msg": "整理：巡检修复 ESP 侧登记日期回归（11-25 00:00 轮）"
-  },
-  {
-   "sha": "5e4f0b7e",
-   "date": "2026-11-25 00:17",
-   "msg": "docs: 生成知识库网页 2026-11-25——重放检索修复(围栏配对+内联代码保留)+images sorted("
   }
  ]
 }
