@@ -52,6 +52,15 @@ def front_meta(md):
             meta[kv.group(1)] = v
     return meta
 
+def first_heading(md):
+    """首个 H1 标题（KNOWLEDGE-181）：沉淀区（kb 分区）中无 front-matter title 的
+    文档（01~07 目录页 README、根 README/AGENTS）以此作为标题回退，避免侧栏出现
+    一排无区分度的「README」；仅用于 kb 分区——Protocols 等自动同步文档的 H1 不
+    稳定（如「IMU」、含内联代码反引号），维持原文件名标题不变。"""
+    b = re.sub(r"^---\s*\n.*?\n---\s*\n?", "", md, flags=re.S)
+    m = re.search(r"^#\s+(.+?)\s*$", b, re.M)
+    return m.group(1).strip() if m else ""
+
 def plain_text(md):
     b = re.sub(r"^---\s*\n.*?\n---\s*\n?", "", md, flags=re.S)
     # 代码围栏按行配对剔除：旧写法 ```.*?```（非贪婪）在「```` 外层包裹 ``` 内层」的
@@ -200,11 +209,11 @@ def load_project_cards(by_path):
 
 # KNOWLEDGE-31 检索增强:文档构建抽取为 make_doc(全文 _text 截断上限 60000),
 # 供 build() 逐文档调用;与上方项目卡片解析互不依赖,合并时两侧同时保留。
-def make_doc(p):
+def make_doc(p, h1_fallback=False):
     rel = os.path.relpath(p, HERE)
     md = read(p)
     meta = front_meta(md)
-    title = meta.get("title") or os.path.basename(p).rsplit(".", 1)[0]
+    title = meta.get("title") or (first_heading(md) if h1_fallback else "") or os.path.basename(p).rsplit(".", 1)[0]
     return {
         "hash": rel.replace(os.sep, "/"),
         "title": title,
@@ -232,14 +241,15 @@ def build(commits):
                 dirs.sort()
                 for fn in sorted(files):
                     if not fn.lower().endswith((".md", ".markdown")): continue
-                    if sid == "kb" and fn == "README.md":
-                        continue  # 01~07 目录的占位 README（工程区为 Readme.md，不受影响）
-                    docs.append(make_doc(os.path.join(root, fn)))
+                    # KNOWLEDGE-181 覆盖核查：沉淀区 01~07 目录页 README 同属 README §8.5
+                    # 「00-07 的 Markdown 文档」覆盖口径，一并收录（工程区 Readme.md 一直收录），
+                    # 87 篇文档化口径自此全部可在网页端浏览与检索。
+                    docs.append(make_doc(os.path.join(root, fn), h1_fallback=(sid == "kb")))
         if sid == "kb":
             for fn in ROOT_DOCS:
                 p = os.path.join(HERE, fn)
                 if os.path.exists(p):
-                    docs.append(make_doc(p))
+                    docs.append(make_doc(p, h1_fallback=True))
         data.append({"id": sid, "name": label, "dir": label + "/", "icon": icon, "color": color,
                      "desc": desc, "docs": docs, "bytes": sum(x["sizeKB"] * 1024 for x in docs)})
 
