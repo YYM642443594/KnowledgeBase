@@ -631,7 +631,7 @@ function buildNav(filter){
       const a = document.createElement('a');
       a.className = 'nav-item'; a.dataset.hash = d.hash;
       a.innerHTML = esc(d.title) + (q && d._text ? highlightSnippet(d._text, q) : '');
-      a.onclick = ()=>{ location.hash = '#'+d.hash; if(window.innerWidth<900) closeSidebar(); };
+      a.onclick = ()=>{ openResult('#'+d.hash); if(window.innerWidth<900) closeSidebar(); };   /* KNOWLEDGE-185: 搜索态下也放行（openResult 统一处理同 hash 无事件的边角） */
       items.appendChild(a);
     });
     el.querySelector('.nav-sec-head').onclick = ()=>{
@@ -1006,7 +1006,7 @@ function showSearchResults(q){
   }));
   document.getElementById('content').innerHTML = hits.length ?
     '<h1 style="font-size:1.4rem">找到 '+hits.length+' 个匹配</h1>' + hits.map(h=>
-      '<div class="kcard" style="margin:10px 0" onclick="location.hash=\'#'+h.d.hash+'\'"><div class="t">'+h.d.title+'</div>'+(h.snip?'<div class="d" style="-webkit-line-clamp:3">'+h.snip+'</div>':'')+'<div class="m">'+esc(h.s.name)+' · '+esc(h.d.relPath)+'</div></div>'
+      '<div class="kcard" style="margin:10px 0" data-hash="'+esc(h.d.hash)+'"><div class="t">'+h.d.title+'</div>'+(h.snip?'<div class="d" style="-webkit-line-clamp:3">'+h.snip+'</div>':'')+'<div class="m">'+esc(h.s.name)+' · '+esc(h.d.relPath)+'</div></div>'
     ).join('') : '<p style="color:var(--fg-dim)">没有匹配的文档。</p>';
 }
 function applySearchHighlight(){
@@ -1049,6 +1049,9 @@ document.addEventListener('click', e=>{
   }
   const il = e.target.closest('a[data-intlink]');
   if(il){ e.preventDefault(); const h=il.getAttribute('data-intlink'); if(h.startsWith('#')) location.hash=h; return; }
+  /* KNOWLEDGE-185: 搜索结果卡（data-hash）→ openResult 统一入口（搜索态下也能打开文档） */
+  const rc = e.target.closest('.kcard[data-hash]');
+  if(rc){ openResult(rc.getAttribute('data-hash')); return; }
   /* T2: 项目卡片点击进入 project 路由详情；卡内条目链接（上一分支已处理）除外 */
   const pc = e.target.closest('.pcard[data-proj]');
   if(pc && !e.target.closest('a')){ location.hash = '#/project/'+pc.getAttribute('data-proj'); return; }
@@ -1094,16 +1097,41 @@ document.addEventListener('keydown', e=>{
      && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement&&document.activeElement.tagName)||'')){ e.preventDefault(); document.getElementById('search').focus(); }
   if(e.key==='Escape' && document.activeElement===document.getElementById('search')){ document.getElementById('search').value=''; onSearchInput(); }
 });
-window.addEventListener('hashchange', ()=>{
-  const h = parseHash();
-  if(h.startsWith('h-')) return;          /* in-page heading anchor: native scroll, keep view */
-  if(state.searchQ) return;
+/* KNOWLEDGE-185 修复:搜索结果卡/侧栏过滤项点开后文档打不开——搜索态门禁此前把
+ * hashchange 整体吞掉（仅 goHome 因先清检索而幸存），检索结果只能看不能进。现对
+ * 文档与项目路由放行：查询词保留到 routeTo 渲染完成，applySearchHighlight 照常
+ * 高亮正文命中；渲染后 exitSearch 复位输入框/门禁/侧栏过滤。非文档路由（如搜索态
+ * 下手工改地址栏到未知 hash）维持原吞掉语义，goHome 行为不变。 */
+function routeTo(h){
   if(docByHash(h)){ renderDoc(h); return; }
   if(isProjectHash(h)){ renderRoute(h); return; }   /* T2: #/project/<id> 详情路由 */
   const el = document.getElementById('h-'+h) || document.getElementById(h);
   if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   renderDoc(h);
+}
+function exitSearch(){   /* 退出搜索态（不触发重渲染，调用方已完成路由与正文高亮） */
+  document.getElementById('search').value='';
+  document.getElementById('searchclear').style.display='none';
+  state.searchQ = '';
+  buildNav('');
+}
+window.addEventListener('hashchange', ()=>{
+  const h = parseHash();
+  if(h.startsWith('h-')) return;          /* in-page heading anchor: native scroll, keep view */
+  if(state.searchQ && !docByHash(h) && !isProjectHash(h)) return;
+  const fromSearch = !!state.searchQ;
+  try{ routeTo(h); }
+  finally{ if(fromSearch) exitSearch(); }
 });
+/* KNOWLEDGE-185: 搜索结果卡/搜索态侧栏项的统一打开入口。hash 有变化时交由放行后
+ * 的 hashchange 处理器；同 hash（浏览器不触发 hashchange 事件）直接路由一次。 */
+window.openResult = function(hash){
+  const h = decodeURIComponent(String(hash).replace(/^#/,''));
+  if(location.hash !== '#'+h){ location.hash = '#'+h; return; }
+  const fromSearch = !!state.searchQ;
+  try{ routeTo(h); }
+  finally{ if(fromSearch) exitSearch(); }
+};
 if(parseHash()){ renderRoute(parseHash()); } else { renderWelcome(); }
 buildNav("");   /* populate sidebar on boot */
 </script>
