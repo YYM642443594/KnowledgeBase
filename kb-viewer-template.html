@@ -701,7 +701,7 @@ function resolveLinks(html, doc){
     parts.forEach(p2=>{ if(p2===''||p2==='.') return; if(p2==='..') st.pop(); else st.push(p2); });
     const norm = st.join('/');
     const target = KB.byPath[norm];
-    if(target) return 'data-intlink="#'+target.hash+'"';
+    if(target) return 'data-intlink="#'+target+'"';   /* byPath 值即 hash 串（与 403/408 行口径一致）；此前 target.hash 恒 undefined，全部站内 md 链接被写成 #undefined，点击回首页（KNOWLEDGE-192） */
     return 'data-extmd="'+esc(p)+'"';
   });
   /* embedded images: src attributes use various separators (\\ . ./ 00.image|00.Image); resolve to embedded data URIs */
