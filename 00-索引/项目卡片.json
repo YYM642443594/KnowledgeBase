@@ -1,9 +1,9 @@
 {
   "meta": {
     "name": "知识库项目卡片清单",
-    "updated": "2026-12-01",
-    "description": "知识库工程知识区 10 个项目的结构化清单：每个项目按「功能 / 芯片 / 指令 / 问题」四个维度登记，条目均注明出处文档（仓库内相对路径）。供网页查看器「项目总览」视图与文档导航消费。",
-    "provenance": "由知识库整理助手基于仓库文档逐篇盘点生成（KNOWLEDGE-11 T1）；只收录能在仓库文档中找到出处的信息，未在文档中出现的内容不录入。2026-12-01 巡检轮（KNOWLEDGE-149）补齐 GD32F450/GD32F470 两平台卡片并挂入 11-13 后新增 4 篇报告引用。",
+    "updated": "2026-12-10",
+    "description": "知识库 11 个项目的结构化清单（工程知识区 10 个工程 + 02-项目文档 1 个部署项目）：每个项目按「功能 / 芯片 / 指令 / 问题」四个维度登记，条目均注明出处文档（仓库内相对路径）。供网页查看器「项目总览」视图与文档导航消费。",
+    "provenance": "由知识库整理助手基于仓库文档逐篇盘点生成（KNOWLEDGE-11 T1）；只收录能在仓库文档中找到出处的信息，未在文档中出现的内容不录入。2026-12-01 巡检轮（KNOWLEDGE-149）补齐 GD32F450/GD32F470 两平台卡片并挂入 11-13 后新增 4 篇报告引用。2026-12-10 巡检轮（KNOWLEDGE-212）补建 InvenTree 部署项目卡片（信息出自 02-项目文档 部署文档）。",
     "schema": {
       "id": "稳定标识（与工程目录名一致）",
       "name": "项目显示名",
@@ -364,6 +364,41 @@
       "docs": ["QT-Tools/Readme.md", "QT-Tools/Doc/协议开发规范.md", "QT-Tools/Doc/HEXCommands协议全量审计与3D轴标签重构报告.md", "QT-Tools/Doc/HexCommands-实现核对与修复报告.md", "QT-Tools/Doc/XCOM功能对照报告.md", "QT-Tools/Doc/波形页优化报告.md", "QT-Tools/Doc/蓝牙功能实现.md", "QT-Tools/Doc/页面切换卡顿优化报告.md", "QT-Tools/Doc/3D姿态仪HUD交互优化报告.md", "Protocols/用户协议.md"],
       "note": "",
       "updated": "2026-11-13"
+    },
+    {
+      "id": "InvenTree",
+      "name": "InvenTree PCB物料管理系统部署",
+      "dir": "02-项目文档",
+      "summary": "本机（Ubuntu 22.04 笔记本服务器）裸装部署 InvenTree 1.5.0 开源元器件物料管理系统：SQLite 单机库 + gunicorn:18080 + django-q2 后台任务，systemd 用户服务托管，用于 PCB 元器件拍照建档与库位二维码扫码出入库登记。",
+      "features": [
+        { "item": "裸装部署（非 Docker：内存受限机器不跑容器全家桶），源码锁定 1.5.0 稳定版，SQLite 单机库 + gunicorn + django-q2 后台任务", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "systemd 用户服务托管：inventree-web（gunicorn -b 0.0.0.0:18080 --workers 1 --timeout 120）与 inventree-worker（manage.py qcluster）双单元开机自启", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "PCB 元器件拍照建档：手机浏览器新建物料直接拍照上传（照片存本地 media/ 不出门）；正规渠道物料可用内置条码扫描识别包装上的 Code128 型号", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "库位二维码扫码出入库：建分类/库位并打印系统生成的库位二维码贴上，扫物料/库位码 → 出库/入库 → 填数量，全程留痕（谁/何时/数量）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "KiCad 插件直接同步设计 BOM 与库存", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "简体中文界面：config.yaml language: zh-hans；界面语言三级来源（用户资料 profile.language > 服务器 default_locale > 英语兜底）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" }
+      ],
+      "chips": [
+        { "item": "Ubuntu 22.04 笔记本服务器（192.168.1.137，3.6G 内存，12G swap 兜底），局域网 18080 端口访问，远程走 Tailscale", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "InvenTree 1.5.0（gh-proxy 镜像克隆源码 tag 1.5.0；Python 3.12 venv 走 deadsnakes PPA）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "服务组件：gunicorn（单 worker）+ django-q2（qcluster 后台任务，INVENTREE_BACKGROUND_WORKERS=1）+ SQLite", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" }
+      ],
+      "commands": [
+        { "item": "初始化链：manage.py collectplugins → migrate → collectstatic --noinput → createsuperuser --noinput（配 DJANGO_SUPERUSER_* 环境变量）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "invoke install / invoke frontend-download --tag 1.5.0（须先 export PATH=$PWD/env/bin:$PATH；前端拉官方预编译包，失败时 URL 前缀加 gh-proxy 镜像走镜像）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "systemctl --user daemon-reload 后 systemctl --user enable --now inventree-web.service inventree-worker.service；journalctl --user -u inventree-web -f 看服务日志", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "语言竞态根治：manage.py shell -c 设用户 profile.language = 'zh-hans' 并保存（服务端设置，用户刷新页面即生效）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" }
+      ],
+      "issues": [
+        { "item": "venv PATH 坑：tasks.py 裸调 pip3，不激活 venv（PATH 不含 env/bin）会装进系统 Python 3.10 并报 pint 等 Requires-Python >=3.11 错误；所有 invoke/manage.py 命令都要 export PATH=env/bin:$PATH", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "管道假成功坑：invoke install | tail 会让退出码恒 0，判断成败要用 REAL_EXIT=${PIPESTATUS[0]} 或看产物大小（venv 装完应 ~400M+）", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "config.yaml 1.5 强制字段：缺 site_url 直接拒启动（CSRF 硬校验）；简体中文代码须 zh-hans（zh-cn 不被识别会回退英文）；INVENTREE_CONFIG_FILE 务必显式设置，否则 invoke 会自动在 src/config/ 建全注释默认配置把自定义配置顶掉", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "界面语言竞态：首次加载语言数据未返回时前端按英语渲染并写入浏览器本地，导致服务器配了 zh-hans 也显示英文；根治=服务端直接设用户资料 profile.language", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" },
+        { "item": "内存现状：gunicorn 单 worker + qcluster 主从共 ~1.25G（qcluster 实际 fork 多个子进程，与 workers=1 配置不完全一致，属 django-q2 内部行为，功能正常），系统靠 12G swap 兜底", "source": "02-项目文档/InvenTree-PCB物料管理系统部署.md" }
+      ],
+      "docs": ["02-项目文档/InvenTree-PCB物料管理系统部署.md"],
+      "note": "部署运维类项目：非固件/上位机工程，无独立工程目录，卡片信息全部出自 02-项目文档 部署文档。",
+      "updated": "2026-12-10"
     }
   ]
 }
