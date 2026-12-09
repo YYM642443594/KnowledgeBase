@@ -97,7 +97,19 @@ journalctl --user -u inventree-web -f        # 或看 /home/yym/inventree/log/
 
 ### 界面语言切换（登录后全英文时）
 
-服务器默认语言已配 zh-hans，但**浏览器本地选择优先于服务器默认**（前端三级优先级：本地选择 > 服务器 default_locale > 英语）。首次访问若缓存了英文：右上角头像 → **Settings → Account**（账户设置）→ Display Options 面板 → Language 下拉选「中文（简体）」，选择写入浏览器 localStorage，一次即永久。
+语言三级来源：**用户资料 profile.language（服务端，登录时强制同步）> 服务器默认 default_locale > 英语兜底**。首次加载存在竞态：语言数据未返回时前端按英语渲染并写入浏览器本地，导致即使服务器配了 zh-hans 也显示英文。
+
+**根治方法（推荐）**：服务端直接设用户资料语言字段，用户刷新页面即生效：
+```bash
+cd /home/yym/inventree/src/src/backend/InvenTree
+PATH=/home/yym/inventree/src/env/bin:$PATH INVENTREE_CONFIG_FILE=/home/yym/inventree/config.yaml \
+python3 manage.py shell -c "
+from django.contrib.auth.models import User
+u = User.objects.get(username='yym')
+u.profile.language = 'zh-hans'; u.profile.save()"
+```
+
+**界面手动法（备用）**：右上角头像菜单 → **User Settings**（三个设置入口里的第一个）→ **Account** 页签 → **Display Settings** 卡片 → Language 下拉选「中文（简体）」。注意 1.5 版部署包中该下拉框可能不显示，遇此情况用上面的根治法。
 
 ### 关键点（踩坑记录）
 
