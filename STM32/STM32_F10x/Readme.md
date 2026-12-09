@@ -1,7 +1,7 @@
 ---
 title: STM32_F10x
 created: 2026-10-27
-updated: 2026-10-28
+updated: 2026-12-09
 tags: [STM32, 架构规范]
 source: 原创
 ---
@@ -24,6 +24,8 @@ source: 原创
 | 文档 | 说明 |
 |------|------|
 | [Project_Level_Skill.md](./Project_Level_Skill.md) | 嵌入式项目架构规范（跨仓库通用模板） |
+| [Doc/工程架构说明.md](./Doc/工程架构说明.md) | 现行架构全貌：目录组织、三层依赖规则、调度/中断分发/回调注册/编译期裁剪机制 |
 | [Doc/架构调整-四层改三层.md](./Doc/架构调整-四层改三层.md) | 分层架构由四层调整为三层（BSP 下沉为板级兼容层）的调整记录 |
 | [Doc/三层架构重构完成记录.md](./Doc/三层架构重构完成记录.md) | bsp_ptj_module 全模块重构完成记录（RAM 零增长、Flash -280B、0 Err/0 Warn） |
+| [Doc/架构规范整改与合规复检复盘.md](./Doc/架构规范整改与合规复检复盘.md) | 对照 Project_Level_Skill 的 5 项结构性整改、复检 10 维度结果与 153 项残留清单 |
 | [Doc/MAX7219点阵0-99数字显示.md](./Doc/MAX7219点阵0-99数字显示.md) | MAX7219 点阵 0~99 两位数字显示功能（3x7 半宽字模 + AT+DOTNUM 指令） |

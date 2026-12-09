@@ -1,7 +1,7 @@
 ---
 title: Linux 常用机脚本
 created: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-09
 tags: [Linux, 环境配置]
 source: 原创
 ---
@@ -21,6 +21,13 @@ source: 原创
 | [setup-hdd-mount.sh](setup-hdd-mount.sh) | 机械硬盘两分区 fstab 开机自动挂载 | root | 无 |
 | [cleanup-openclaw-game.sh](cleanup-openclaw-game.sh) | 卸载 OpenClaw 游戏编译所装的全部依赖 | root | 无 |
 | [setup-share-hub.sh](setup-share-hub.sh) | share-hub 公网下载站一键部署（Tailscale/Funnel/服务/配置全自动，配合随附的 share-hub.py 与 share-hub.service） | 普通用户（Tailscale 安装/登录、operator、Linger 三处需 sudo） | 参数 / `--yes` 免交互 / `--skip-sudo` |
+
+## 目录文档
+
+| 文档 | 内容 |
+|------|------|
+| [share-hub公网下载站部署与运维.md](share-hub公网下载站部署与运维.md) | 公网资料下载站（share-hub + Tailscale Funnel）的部署原理、手动等价步骤、运维命令与踩坑（§7 部署脚本的详细说明） |
+| [SVN服务端部署与使用.md](SVN服务端部署与使用.md) | 常用机 SVN 服务端（svnserve）部署与 3 台 Windows 经 TortoiseSVN 读写：地址与账号、排除规则、日常操作与踩坑（密码不入库） |
 
 ---
 
